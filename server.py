@@ -38,7 +38,7 @@ app.add_middleware(
 )
 
 
-@app.get("log-play")
+@app.get("play")
 def log_play(id: str = Query(""), title: str = Query("")):
     return {"status": "ok"}
 
