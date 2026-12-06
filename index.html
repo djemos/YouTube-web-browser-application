@@ -1886,7 +1886,7 @@ const translations = {
 			clearInterval(progressInterval); 
 			currentVideoId = id; 
 			currentVideoTitle = title; 
-			fetch(`log-play?id=${encodeURIComponent(id)}&title=${encodeURIComponent(title)}`);
+			fetch(`play?id=${encodeURIComponent(id)}&title=${encodeURIComponent(title)}`);
 			
 			document.getElementById('progressBarContainer').style.display = 'none'; 
 			document.getElementById('currentTitle').innerText = title; 
