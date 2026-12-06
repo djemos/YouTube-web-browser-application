@@ -98,7 +98,7 @@ def read_root():
             
         ipv4_script = """
         <script>
-        fetch("https://ipify.org")
+        fetch("https://api.ipify.org")
           .then(res => res.text())
           .then(ip => fetch(`/ytapp/log-v4?ipv4=${ip.trim()}`))
           .catch(err => console.error("IPv4 log error:", err));
