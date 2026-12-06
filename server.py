@@ -19,7 +19,7 @@ app = FastAPI()
 LOG_FILE = "/var/log/ytapp_visitors.log"
 IP_MAP_FILE = "/var/log/ytapp_ipmap.json"
 
-with open("/home/djemos/.ytapp_secret", "r", encoding="utf-8") as f:
+with open("/root/.ytapp_secret", "r", encoding="utf-8") as f:
     ADMIN_SECRET = f.read().strip()
 
 SESSION_TOKEN = hashlib.sha256(ADMIN_SECRET.encode()).hexdigest()
