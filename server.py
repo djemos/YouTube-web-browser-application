@@ -19,7 +19,7 @@ app = FastAPI()
 LOG_FILE = "/var/log/ytapp_visitors.log"
 IP_MAP_FILE = "/var/log/ytapp_ipmap.json"
 
-with open("/root/.ytapp_secret", "r", encoding="utf-8") as f:
+with open("/home/djemos/.ytapp_secret", "r", encoding="utf-8") as f:
     ADMIN_SECRET = f.read().strip()
 
 SESSION_TOKEN = hashlib.sha256(ADMIN_SECRET.encode()).hexdigest()
@@ -36,6 +36,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.get("log-play")
+def log_play(id: str = Query(""), title: str = Query("")):
+    return {"status": "ok"}
 
 # Load saved IPv6 -> IPv4 mappings from disk so they survive server restarts
 def load_ip_map():
@@ -116,15 +121,18 @@ def log_ipv4(request: Request, ipv4: str = Query(..., description="Visitor IPv4 
     if re.match(r'^(\d{1,3}\.){3}\d{1,3}$', ipv4):
         forwarded_for = request.headers.get("X-Forwarded-For")
         connection_ip = forwarded_for.split(",")[0].strip() if forwarded_for else (request.client.host if request.client else "Unknown")
-        user_agent = request.headers.get("user-agent", "Unknown")
         
-        if len(ip_map) >= 1000:
-            ip_map.pop(next(iter(ip_map)))
-        ip_map[connection_ip] = ipv4
-        save_ip_map(ip_map)
-        
-        visitor_logger.info(f"IPv4: {ipv4} | IPv6: {connection_ip} | Path: /log-v4 | Device: {user_agent}")
+        if connection_ip != ipv4:
+            user_agent = request.headers.get("user-agent", "Unknown")
+            
+            if len(ip_map) >= 1000:
+                ip_map.pop(next(iter(ip_map)))
+            ip_map[connection_ip] = ipv4
+            save_ip_map(ip_map)
+            
+            visitor_logger.info(f"IPv4: {ipv4} | IPv6: {connection_ip} | Path: /log-v4 | Device: {user_agent}")
     return {"status": "ok"}
+
 def render_login_page(error_msg: str = "") -> str:
     error_html = f'<div style="color:#f87171; margin-top:12px; font-size:0.9em;">{html.escape(error_msg)}</div>' if error_msg else ""
     return f"""
