@@ -8,11 +8,11 @@ Each click on "Search" button returns more results, ranging from MIN_RESULTS= 50
 These must be installed locally  
 for installation  
 
-	sudo pip3 install fastapi uvicorn yt-dlp  
+	sudo pip3 install fastapi uvicorn yt-dlp python-multipart
 	
 for uninstallation  
 
-	sudo pip3 uninstall -y fastapi uvicorn yt-dlp  
+	sudo pip3 uninstall -y fastapi uvicorn yt-dlp python-multipart
 
 
 Copy server.py and index.html to the /srv/httpd/htdocs/ytapp/ folder,  
