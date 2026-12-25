@@ -305,7 +305,8 @@
 			<option value="fi">Suomi</option>
 			<option value="hr">Hrvatski</option>
 			<option value="bg">Български</option>
-			<option value="sr">Српски</option>
+			<option value="sr-Cyrl">Српски</option>
+			<option value="sr-Latn">Srpski (latinica)</option>
 			<option value="ar">العربية</option>
 			<option value="hi">हिन्दी</option>
 			<option value="zh">中文</option>
@@ -1169,20 +1170,20 @@ const translations = {
 		video_already_in_list: 'Този видеоклип вече е във вашия плейлист "{NAME}"!',
 		untitled_video: "Видеоклип без заглавие"
 	},
-	sr: { // Serbian
-		theme: "Тема", search: "Pretraži", history: "Istorija", clear_all: "Očisti Sve",
-		new_list: "Nova Lista", rename: "Preimenuj", clear: "Očisti", delete: "Obriši",
-		export: "Izvezi", import: "Uvezi", results: "Rezultati", favorite: "Favorit",
-		download_mp3: "Preuzmi MP3", download_mp4: "Preuzmi MP4", prev: "Preth", next: "Sled",
+	"sr-Latn": { // Serbian (Latin)
+		theme: "Tema", search: "Pretraži", history: "Istorija", clear_all: "Očisti sve",
+		new_list: "Nova lista", rename: "Preimenuj", clear: "Očisti", delete: "Obriši",
+		export: "Izvezi", import: "Uvezi", results: "Rezultati", favorite: "Omiljeno",
+		download_mp3: "Preuzmi MP3", download_mp4: "Preuzmi MP4", prev: "Preth.", next: "Sled.",
 		copyright: "Copyright &copy; 2026 Razvio <strong>Dimitris Tzemos</strong>. Sva prava zadržana.",
 		search_placeholder: "Pretraži...", search_button: "Traži", perform_search: "Pokrenite pretragu...",
 		empty_history: "Istorija je prazna", empty_playlist: "Plejlista je prazna",
 		loop_on: "Ponavljanje: UKLJUČENO", loop_off: "Ponavljanje: ISKLJUČENO", autoplay_on: "Automatska reprodukcija: UKLJUČENO", autoplay_off: "Automatska reprodukcija: ISKLJUČENO",
 		searching: "Pretraživanje...", no_results: "Nema rezultata na YouTube-u.", api_error: "Greška u API vezi", error_suffix: "Greška",
 		search_tip: 'Svaki klik na dugme "Pretraži" vraća više rezultata, u rasponu od {MIN} pa do najviše {MAX}.',
-		no_more_results: "Nema daljnjih rezultata u memoriji.",
+		no_more_results: "Nema daljih rezultata u memoriji.",
 		import_prompt: "Kako biste želeli da uvezete svoje plejliste?\n\nUpišite '1' za PAMETNO SPAJANJE (Kombinuje pesme unutar lista, izbegava duplikate 🌟)\nUpišite '2' za PREPISI (Potpuno zamenjuje sve ovim rezervnim kopijama)\n\nOtkažite ili ostavite prazno za prekid.",
-		confirm_overwrite: "Da li ste apsolutno sigurni? Ovo će izbrisati sve vaše trenutne plejliste i zameniti ih.",
+		confirm_overwrite: "Da li ste apsolutno sigurni? Ovo će izbrisati sve vaše trenutne plejliste i zameniti ih.",
 		success_overwrite: "Baza podataka je uspešno prepisana!",
 		import_canceled: "Uvoz je otkazan.",
 		invalid_structure: "Neispravna struktura datoteke rezervne kopije. Proverite da li je u pitanju važeći JSON sa plejlistama.",
@@ -1194,11 +1195,51 @@ const translations = {
 		no_list_selected_delete: "Trenutno nije izabrana nijedna plejlista za brisanje!",
 		confirm_delete_playlist: "Da li ste sigurni da želite trajno da OBRIŠETE celu plejlistu \"{NAME}\" i sve njene video snimke?",
 		confirm_clear_playlist: "Obrisati sve video snimke sa plejliste \"{NAME}\"?",
-		prog_requesting: "Zahtevanje konverzije na serveru...",
+		prog_requesting: "Slanje zahteva za konverziju na serveru...",
 		prog_conn_error: "Greška pri povezivanju sa serverom.",
-		prog_converting: "Konverzija na serveru: ",
+		prog_converting: "Konverzija na serverу: ",
 		prog_ready: "Spremno! Preuzimanje na vaš uređaj...",
 		prog_conv_error: "Greška tokom konverzije.",
+		end_playlist: "Stigli ste do kraja trenutne plejliste!",
+		end_search: "Stigli ste do kraja rezultata pretrage!",
+		first_song: "Već se nalazite na prvoj pesmi sa liste!",
+		end_search_fallback: "Stigli ste do kraja rezultata pretrage!",
+		no_playlist_prompt: "Nemate nijednu plejlistu. Unesite naziv da biste kreirali svoju prvu plejlistu:",
+		create_playlist_alert: "Morate kreirati plejlistu da biste dodali video zapise!",
+		no_video_playing: "Trenutno se ne pušta nijedan video zapis!",
+		video_already_in_list: 'Ovaj video se već nalazi u vašoj plejlisti "{NAME}"!',
+		untitled_video: "Video bez naslova"
+	},
+	"sr-Cyrl": { // Serbian (Cyrillic)
+		theme: "Тема", search: "Претражи", history: "Историја", clear_all: "Очисти све",
+		new_list: "Нова листа", rename: "Преименуј", clear: "Очисти", delete: "Обриши",
+		export: "Извези", import: "Увези", results: "Резултати", favorite: "Омиљено",
+		download_mp3: "Преузми MP3", download_mp4: "Преузми MP4", prev: "Претх", next: "След",
+		copyright: "Copyright &copy; 2026 Развио <strong>Dimitris Tzemos</strong>. Сва права задржана.",
+		search_placeholder: "Претражи...", search_button: "Тражи", perform_search: "Покрените претрагу...",
+		empty_history: "Историја је празна", empty_playlist: "Плејлиста је празна",
+		loop_on: "Понављање: УКЉУЧЕНО", loop_off: "Понављање: ИСКЉУЧЕНО", autoplay_on: "Аутоматска репродукција: УКЉУЧЕНО", autoplay_off: "Аутоматска репродукција: ИСКЉУЧЕНО",
+		searching: "Претраживање...", no_results: "Нема резултата на YouTube-у.", api_error: "Грешка у API вези", error_suffix: "Грешка",
+		search_tip: 'Сваки клик на дугме "Претражи" враћа више резултата, у распону од {MIN} па до највише {MAX}.',
+		no_more_results: "Нема даљих резултата у меморији.",
+		import_prompt: "Како бисте желели да увезете своје плејлисте?\n\nУпишите '1' за ПАМЕТНО СПАЈАЊЕ (Комбинује песме унутар листа, избегава дупликате 🌟)\nУпишите '2' за ПРЕПИШИ (Потпуно замењује све овим резервним копијама)\n\nОткажите или оставите празно за прекид.",
+		confirm_overwrite: "Да ли сте апсолутно сигурни? Ово ће избрисати све ваше тренутне плејлисте и заменити их.",
+		success_overwrite: "База података је успешно преписана!",
+		import_canceled: "Увоз је отказан.",
+		invalid_structure: "Неисправна структура датотеке резервне копије. Проверите да ли је у питању важећи JSON са плејлистама.",
+		success_merge: "Плејлисте успешно спојене! Све нове песме су додате, дупликати филтрирани.",
+		create_playlist_prompt: "Унесите назив за своју нову плејлисту:",
+		playlist_exists_error: "Ова плејлиста већ постоји!",
+		rename_exists_error: "Плејлиста са овим именом већ постоји!",
+		no_list_selected_rename: "Тренутно није изабрана ниједна плејлиста за преименовање!",
+		no_list_selected_delete: "Тренутно није изабрана ниједна плејлиста за брисање!",
+		confirm_delete_playlist: "Да ли сте сигурни да желите трајно да ОБРИШЕТЕ целу плејлисту \"{NAME}\" и све њене видео снимке?",
+		confirm_clear_playlist: "Обрисати све видео снимке са плејлисте \"{NAME}\"?",
+		prog_requesting: "Слање захтева за конверзију на серверу...",
+		prog_conn_error: "Грешка при повезивању са сервером.",
+		prog_converting: "Конверзија на серверу: ",
+		prog_ready: "Спремно! Преузимање на ваш уређај...",
+		prog_conv_error: "Грешка током конверзије.",
 		end_playlist: "Стигли сте до краја тренутне плејлисте!",
 		end_search: "Стигли сте до краја резултата претраге!",
 		first_song: "Већ се налазите на првој песми са листе!",
@@ -1206,7 +1247,7 @@ const translations = {
 		no_playlist_prompt: "Немате ниједну плејлисту. Унесите назив да бисте креирали своју прву плејлисту:",
 		create_playlist_alert: "Морате креирати плејлисту да бисте додали видео записе!",
 		no_video_playing: "Тренутно се не пушта ниједан видео запис!",
-		video_already_in_list: 'Овај видео се већ налази у твојој плејлисти "{NAME}"!',
+		video_already_in_list: 'Овај видео се већ налази у вашој плејлисти "{NAME}"!',
 		untitled_video: "Видео без наслова"
 	},
 	ar: { // Arabic / Egyptian
